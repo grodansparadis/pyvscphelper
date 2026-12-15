@@ -134,3 +134,6 @@ dmypy.json
 
 # Codacy tooling
 .codacy/
+
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/pyvscphelper.pdf

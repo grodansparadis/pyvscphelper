@@ -221,7 +221,5 @@
 
 * Other documentation
   * [VSCP documentation portal](https://docs.vscp.org)
-
-
-
-
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/pyvscphelper/releases/download/docs-latest/pyvscphelper.pdf)

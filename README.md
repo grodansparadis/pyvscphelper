@@ -18,3 +18,9 @@ Upgrade with
 pip3 install --upgrade pyvscphelper
 ```
 
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[pyvscphelper.pdf](https://github.com/grodansparadis/pyvscphelper/releases/download/docs-latest/pyvscphelper.pdf) (latest, made from the docs on main).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).
