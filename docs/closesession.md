@@ -12,7 +12,8 @@ Handle for the communication channel obtained from a call to [newsession](newses
 Nothing
 
 ### Description
-Close an open session. This is the last operation that should be done after you are done with a tcp/ip session or other work with te library. 
+Close an open session after finishing work with it. Other sessions remain
+usable; this operation does not unload the shared library.
 
 
 ### Example

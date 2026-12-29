@@ -1046,7 +1046,7 @@ if __name__ == "__main__":
     test_writeEventExToUdpFrame()
     test_encrypt_decrypt_frame()
 
-    # Needs a live server - run last as closeSession unloads the library
+    # Needs a live server; it is skipped when none is reachable.
     test_session()
 
     print("Everything passed")
