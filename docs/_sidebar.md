@@ -115,11 +115,15 @@
 
       * [convertEventToJSON](converteventtojson.md)
       * [convertEventExToJSON](converteventextojson.md)
+      * [convertJSONToEvent](convertjsontoevent.md)
+      * [convertJSONToEventEx](convertjsontoeventex.md)
    
     * XML
 
       * [convertEventToXML](converteventtoxml.md)
       * [convertEventExToXML](converteventextoxml.md)
+      * [convertXMLToEvent](convertxmltoevent.md)
+      * [convertXMLToEventEx](convertxmltoeventex.md)
 
     * HTML
 
