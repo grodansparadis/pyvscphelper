@@ -115,11 +115,15 @@
 
       * [convertEventToJSON](converteventtojson.md)
       * [convertEventExToJSON](converteventextojson.md)
+      * [convertJSONToEvent](convertjsontoevent.md)
+      * [convertJSONToEventEx](convertjsontoeventex.md)
    
     * XML
 
       * [convertEventToXML](converteventtoxml.md)
       * [convertEventExToXML](converteventextoxml.md)
+      * [convertXMLToEvent](convertxmltoevent.md)
+      * [convertXMLToEventEx](convertxmltoeventex.md)
 
     * HTML
 
@@ -161,8 +165,8 @@
     * [convertIntegerToNormalizedEventData](convertintegertonormalizedeventdata.md)
     * [makeFloatMeasurementEvent](makefloatmeasurementevent.md)
     * [makeFloatMeasurementEventEx](makefloatmeasurementeventex.md)
-    * [makeStringMeasurementEvent](makestringmeasurementevent.md)
-    * [makeStringMeasurementEventEx](makestringmeasurementeventex.md)
+    * [makeStringMeasurementEvent](makeStringMeasurementEvent.md)
+    * [makeStringMeasurementEventEx](makeStringMeasurementEventex.md)
     * [getMeasurementAsFloat](getmeasurementasfloat.md)
     * [getMeasurementUnit](getmeasurementunit.md)
     * [getMeasurementSensorIndex](getmeasurementsensorindex.md)
@@ -210,7 +214,7 @@
     * [getEventExFromEncryptionFrame](getEventExFromEncryptionFrame.md)
     * [encryptFrame](encryptFrame.md)
     * [decryptFrame](decryptFrame.md)
-    * [md5](vscphlphlp_md5.md)
+    * [md5](md5.md)
     * [byteArray2HexStr](byteArray2HexStr.md)
     * [hexStr2ByteArray](hexStr2ByteArray.md)
     * [getHashPasswordComponents](getHashPasswordComponents.md)
@@ -221,7 +225,5 @@
 
 * Other documentation
   * [VSCP documentation portal](https://docs.vscp.org)
-
-
-
-
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/pyvscphelper/releases/download/docs-latest/pyvscphelper.pdf)

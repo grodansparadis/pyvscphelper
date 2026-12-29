@@ -893,7 +893,7 @@ def byteArrayToPos(ba_to, pos, ba_from):
 #
 
 def convertEventToJSON(e):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_convertEventToJSON( byref(e), result, result_len )
@@ -906,7 +906,7 @@ def convertEventToJSON(e):
 #
 
 def convertEventExToJSON(ex):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_convertEventExToJSON( byref(ex), result, result_len )
@@ -918,7 +918,7 @@ def convertEventExToJSON(ex):
 #
 
 def convertEventToXML(e):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_convertEventToXML( byref(e), result, result_len )    
@@ -930,7 +930,7 @@ def convertEventToXML(e):
 #
 
 def convertEventExToXML(ex):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_convertEventExToXML( byref(ex), result, result_len )
@@ -942,7 +942,7 @@ def convertEventExToXML(ex):
 #
 
 def convertEventToHTML(e):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_convertEventToHTML( byref(e), result, result_len )
@@ -954,7 +954,7 @@ def convertEventToHTML(e):
 #
 
 def convertEventExToHTML(ex):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_convertEventExToHTML( byref(ex), result, result_len )
@@ -967,7 +967,7 @@ def convertEventExToHTML(ex):
 #
 
 def convertEventToString(e) :
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_writeVscpEventToString( byref(e), result, result_len )
@@ -981,7 +981,7 @@ def convertEventToString(e) :
 #
 
 def convertEventExToString(ex):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     result_len = c_size_t(len(result))
 
     rv = lib.vscphlp_writeVscpEventExToString( byref(ex), result, result_len )
@@ -1004,6 +1004,62 @@ def convertStringToEvent(e, str) :
 def convertStringToEventEx(ex, str) :
     bstr = str.encode('utf-8')
     rv = lib.vscphlp_convertStringToEventEx( byref(ex), c_char_p(bstr) )
+    return rv,ex
+
+###############################################################################
+# convertJSONToEvent
+#
+# Read a vscp.vscpEvent from the JSON that convertEventToJSON writes.
+# Returns (rv, e); rv is VSCP_ERROR_SUCCESS, VSCP_ERROR_PARSING or
+# VSCP_ERROR_INVALID_POINTER. Needs libvscphelper 16.0.0.326 or later.
+# The library allocates e.pdata for the data; release it with
+# deleteVSCPevent(byref(e)) when done.
+#
+
+def convertJSONToEvent(e, text) :
+    btext = text.encode('utf-8')
+    rv = lib.vscphlp_convertJSONToEvent( byref(e), c_char_p(btext) )
+    return rv,e
+
+###############################################################################
+# convertJSONToEventEx
+#
+# Read a vscp.vscpEventEx from the JSON that convertEventExToJSON writes.
+# Returns (rv, ex); rv is VSCP_ERROR_SUCCESS, VSCP_ERROR_PARSING or
+# VSCP_ERROR_INVALID_POINTER. Needs libvscphelper 16.0.0.326 or later.
+#
+
+def convertJSONToEventEx(ex, text) :
+    btext = text.encode('utf-8')
+    rv = lib.vscphlp_convertJSONToEventEx( byref(ex), c_char_p(btext) )
+    return rv,ex
+
+###############################################################################
+# convertXMLToEvent
+#
+# Read a vscp.vscpEvent from the XML that convertEventToXML writes.
+# Returns (rv, e); rv is VSCP_ERROR_SUCCESS, VSCP_ERROR_PARSING or
+# VSCP_ERROR_INVALID_POINTER. Needs libvscphelper 16.0.0.326 or later.
+# The library allocates e.pdata for the data; release it with
+# deleteVSCPevent(byref(e)) when done.
+#
+
+def convertXMLToEvent(e, text) :
+    btext = text.encode('utf-8')
+    rv = lib.vscphlp_convertXMLToEvent( byref(e), c_char_p(btext) )
+    return rv,e
+
+###############################################################################
+# convertXMLToEventEx
+#
+# Read a vscp.vscpEventEx from the XML that convertEventExToXML writes.
+# Returns (rv, ex); rv is VSCP_ERROR_SUCCESS, VSCP_ERROR_PARSING or
+# VSCP_ERROR_INVALID_POINTER. Needs libvscphelper 16.0.0.326 or later.
+#
+
+def convertXMLToEventEx(ex, text) :
+    btext = text.encode('utf-8')
+    rv = lib.vscphlp_convertXMLToEventEx( byref(ex), c_char_p(btext) )
     return rv,ex
 
 ###############################################################################
@@ -1339,7 +1395,7 @@ def setVscpDataArrayFromString(str):
 #
 
 def writeVscpDataToString(e, bUseHtmlBreak=0):
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     rv = lib.vscphlp_writeVscpDataToString( result,
                                             byref(e),
                                             c_size_t(len(result)),
@@ -1352,7 +1408,7 @@ def writeVscpDataToString(e, bUseHtmlBreak=0):
 
 def writeVscpDataWithSizeToString(data, bUseHtmlBreak=0, bBreak=0):
     buf = (c_ubyte * len(data))(*data)
-    result = create_string_buffer(b'\000' * 2048)
+    result = create_string_buffer(b'\000' * 8192)
     # Note: the compiled lib takes the string buffer first, unlike the header
     rv = lib.vscphlp_writeVscpDataWithSizeToString( result,
                                                     buf,
