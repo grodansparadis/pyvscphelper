@@ -7,4 +7,4 @@ There is a sample [here](https///github.com/grodansparadis/vscp_software/blob/ma
 
 \\ 
 ----
-Copyright (c) 2000-2026 Åke Hedman and contributors, the VSCP project
+Copyright (c) 2000-2027 Åke Hedman and contributors, the VSCP project

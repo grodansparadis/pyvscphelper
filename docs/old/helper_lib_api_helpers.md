@@ -2981,4 +2981,4 @@ VSCP_ERROR_SUCCESS is returned on success, VSCP_ERROR_BUFFER_TO_SMALL is returne
 
 \\ 
 ----
-Copyright (c) 2000-2026 Åke Hedman and contributors, the VSCP project
+Copyright (c) 2000-2027 Åke Hedman and contributors, the VSCP project

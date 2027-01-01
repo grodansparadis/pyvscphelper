@@ -2434,4 +2434,4 @@ Return VSCP_ERROR_SUCCESS on success, VSCP_ERROR_ERROR on failure. If the connec
 
 \\ 
 ----
-Copyright (c) 2000-2026 Åke Hedman and contributors, the VSCP project
+Copyright (c) 2000-2027 Åke Hedman and contributors, the VSCP project

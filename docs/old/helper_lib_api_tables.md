@@ -638,4 +638,4 @@ CANAL_ERROR_SUCCESS on success or an error code on failure.
 
 \\ 
 ----
-Copyright (c) 2000-2026 Åke Hedman and contributors, the VSCP project
+Copyright (c) 2000-2027 Åke Hedman and contributors, the VSCP project
